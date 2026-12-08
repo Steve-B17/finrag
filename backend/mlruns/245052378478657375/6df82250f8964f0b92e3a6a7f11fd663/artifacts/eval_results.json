@@ -1,0 +1,155 @@
+{
+  "generated_at": "2026-12-07T16:20:13.057244+00:00",
+  "n_questions": 20,
+  "judge": "groq:openai/gpt-oss-120b",
+  "pipelines": {
+    "baseline": {
+      "label": "Baseline RAG",
+      "hit_rate_at_5": 0.65,
+      "mrr_at_5": 0.5083333333333333,
+      "latency_ms": {
+        "retrieval": 89.63086499898054,
+        "rerank": 0.0,
+        "llm": 8052.14,
+        "total": 8141.770864998981
+      },
+      "context_recall": null,
+      "faithfulness": null
+    },
+    "finrag": {
+      "label": "FinRAG (Hybrid + Reranker)",
+      "hit_rate_at_5": 0.9,
+      "mrr_at_5": 0.7833333333333334,
+      "latency_ms": {
+        "retrieval": 411.77704999936395,
+        "rerank": 860.7769300004293,
+        "llm": 5688.685,
+        "total": 6961.238979999794
+      },
+      "context_recall": null,
+      "faithfulness": null
+    }
+  },
+  "per_question": [
+    {
+      "question": "In TCS FY2026, how many times per year does the Audit Committee meet with the Statutory Auditors without management present?",
+      "gold_page": 82,
+      "baseline_rank": 1,
+      "finrag_rank": 1
+    },
+    {
+      "question": "What percentage of TCS's FY2026 funds invested were allocated to the Communication, Media and Technology sector?",
+      "gold_page": 60,
+      "baseline_rank": 1,
+      "finrag_rank": 1
+    },
+    {
+      "question": "In Nvidia's FY2026 annual report, how many GPUs does the Blackwell architecture support for data\u2011center\u2011scale offerings?",
+      "gold_page": 92,
+      "baseline_rank": 2,
+      "finrag_rank": 1
+    },
+    {
+      "question": "According to Nvidia's FY2026 annual report, in what year did Melissa B. Lora retire from her position as President of Taco Bell International?",
+      "gold_page": 39,
+      "baseline_rank": 1,
+      "finrag_rank": 1
+    },
+    {
+      "question": "How many marathon sponsorship properties did TCS have in fiscal year 2026?",
+      "gold_page": 57,
+      "baseline_rank": 1,
+      "finrag_rank": 1
+    },
+    {
+      "question": "In fiscal year 2026, how many members comprised Tata Consultancy Services' (TCS) Corporate Social Responsibility Committee?",
+      "gold_page": 88,
+      "baseline_rank": null,
+      "finrag_rank": null
+    },
+    {
+      "question": "In Apple\u2019s FY2026 annual report, which technology does the company say is significantly increasing the risks associated with cybersecurity attacks?",
+      "gold_page": 15,
+      "baseline_rank": null,
+      "finrag_rank": 1
+    },
+    {
+      "question": "According to TCS FY2026 Integrated Annual Report, what are the five integrated layers of its AI stack?",
+      "gold_page": 6,
+      "baseline_rank": 3,
+      "finrag_rank": 1
+    },
+    {
+      "question": "According to Apple\u2019s FY2026 annual report, what risk related to its suppliers and contract manufacturers could cause business interruption and potentially exceed the company\u2019s insurance coverage?",
+      "gold_page": 10,
+      "baseline_rank": 2,
+      "finrag_rank": 1
+    },
+    {
+      "question": "In TCS's FY2026 report, which three business\u2011led demand areas are expected to increasingly focus on AI\u2011enabled growth?",
+      "gold_page": 61,
+      "baseline_rank": null,
+      "finrag_rank": 1
+    },
+    {
+      "question": "How many votes were cast AGAINST the Greenhouse Gas Emissions Disclosure proposal in Nvidia's FY2026 annual meeting?",
+      "gold_page": 25,
+      "baseline_rank": 3,
+      "finrag_rank": 3
+    },
+    {
+      "question": "According to TCS's FY2026 annual report, what continuous engagement activities does the company maintain with media, industry analysts, and society at large?",
+      "gold_page": 129,
+      "baseline_rank": 2,
+      "finrag_rank": 1
+    },
+    {
+      "question": "According to TCS FY2026, what does the abbreviation \"PUE\" stand for?",
+      "gold_page": 339,
+      "baseline_rank": null,
+      "finrag_rank": 3
+    },
+    {
+      "question": "What was Tata Consultancy Services (TCS) total R&D and innovation expenditure on a standalone basis in FY\u202f2026 (in crore rupees)?",
+      "gold_page": 47,
+      "baseline_rank": null,
+      "finrag_rank": 2
+    },
+    {
+      "question": "What was the amount of trade receivables and contract assets for Jaguar Land Rover Limited reported by TCS for fiscal year 2026 as at March 31, 2026?",
+      "gold_page": 237,
+      "baseline_rank": 1,
+      "finrag_rank": 1
+    },
+    {
+      "question": "What was the balance of lease liabilities at the end of the year ended March\u202f31\u202f2026 for Tata Consultancy Services (TCS) in FY2026?",
+      "gold_page": 284,
+      "baseline_rank": null,
+      "finrag_rank": 1
+    },
+    {
+      "question": "According to TCS FY2026, what is the Corporate Identification Number (CIN) of HyperVault AI Data Center Limited?",
+      "gold_page": 164,
+      "baseline_rank": null,
+      "finrag_rank": null
+    },
+    {
+      "question": "What was the net carrying amount of Buildings as at March 31, 2025 for TCS in fiscal year 2026?",
+      "gold_page": 200,
+      "baseline_rank": 1,
+      "finrag_rank": 2
+    },
+    {
+      "question": "In TCS's FY2026 report, how many total differently abled employees were there and what proportion were female?",
+      "gold_page": 109,
+      "baseline_rank": 1,
+      "finrag_rank": 1
+    },
+    {
+      "question": "According to TCS's FY2026 annual report, what is the total amount of non\u2011current billed trade receivables (including both undisputed and disputed) outstanding as of March\u202f31,\u202f2026?",
+      "gold_page": 184,
+      "baseline_rank": 1,
+      "finrag_rank": 1
+    }
+  ]
+}

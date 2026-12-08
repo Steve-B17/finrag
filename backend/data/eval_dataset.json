@@ -1,0 +1,184 @@
+{
+  "questions": [
+    {
+      "question": "What were Apple Inc.'s net sales for the iPhone category in fiscal year 2026?",
+      "ground_truth": "$254,098 million",
+      "company": "Apple",
+      "fiscal_year": 2026,
+      "source_file": "10K-Q4-2026_apple.pdf",
+      "gold_page": 29,
+      "gold_chunk_type": "text"
+    },
+    {
+      "question": "What was Reliance's total revenue from operations (including income from services) for the fiscal year ended 31 March 2026?",
+      "ground_truth": "₹10,75,675 crore",
+      "company": "Reliance",
+      "fiscal_year": 2026,
+      "source_file": "Reliance-2026_report.pdf",
+      "gold_page": 154,
+      "gold_chunk_type": "text"
+    },
+    {
+      "question": "What was the amount of the one-time income tax charge that Apple recorded in the fourth quarter of 2024, as disclosed in Apple’s FY2026 annual report?",
+      "ground_truth": "$10.2 billion net",
+      "company": "Apple",
+      "fiscal_year": 2026,
+      "source_file": "10K-Q4-2026_apple.pdf",
+      "gold_page": 47,
+      "gold_chunk_type": "text"
+    },
+    {
+      "question": "According to Reliance's FY2026 annual report, for how many consecutive years were Deloitte Haskins & Sells LLP and Chaturvedi & Shah LLP appointed as the company's auditors at the 45th AGM?",
+      "ground_truth": "5 (five) years",
+      "company": "Reliance",
+      "fiscal_year": 2026,
+      "source_file": "Reliance-2026_report.pdf",
+      "gold_page": 82,
+      "gold_chunk_type": "text"
+    },
+    {
+      "question": "In Reliance’s FY2026 annual report, how many CSR Committee meetings were held during the year?",
+      "ground_truth": "3",
+      "company": "Reliance",
+      "fiscal_year": 2026,
+      "source_file": "Reliance-2026_report.pdf",
+      "gold_page": 85,
+      "gold_chunk_type": "text"
+    },
+    {
+      "question": "What was the farm participation rate reported by Reliance for fiscal year 2026?",
+      "ground_truth": "91%",
+      "company": "Reliance",
+      "fiscal_year": 2026,
+      "source_file": "Reliance-2026_report.pdf",
+      "gold_page": 88,
+      "gold_chunk_type": "text"
+    },
+    {
+      "question": "What was Reliance's total revenue for fiscal year 2026?",
+      "ground_truth": "J6,62,401 Crore",
+      "company": "Reliance",
+      "fiscal_year": 2026,
+      "source_file": "Reliance-2026_report.pdf",
+      "gold_page": 42,
+      "gold_chunk_type": "text"
+    },
+    {
+      "question": "What dividend per fully paid‑up equity share did Reliance Ltd. recommend for the fiscal year 2025‑26, and what was the total aggregate dividend amount?",
+      "ground_truth": "H 6 per share, aggregating H 8,119 crore.",
+      "company": "Reliance",
+      "fiscal_year": 2026,
+      "source_file": "Reliance-2026_report.pdf",
+      "gold_page": 132,
+      "gold_chunk_type": "text"
+    },
+    {
+      "question": "In Apple FY2026, which categories of laws and regulations are stated as affecting the company's global operations?",
+      "ground_truth": "Antitrust; privacy, data security and data localization; online safety; age verification; consumer protection; advertising, sales, billing and e‑commerce; financial services and technology (including gift cards); product liability; intellectual property ownership and infringement; digital platforms; data centers and technical infrastructure; machine learning, artificial intelligence and super intelligence; internet, telecommunications and mobile communications; media, television, film and digital content; availability of third‑party software applications and services; labor and employment; anticorruption; import, export and trade; foreign exchange controls and cash repatriation restrictions; anti‑money laundering; foreign ownership and investment; national security; tax; and environmental, health and safety (including electronic waste, recycling, product design and climate change).",
+      "company": "Apple",
+      "fiscal_year": 2026,
+      "source_file": "10K-Q4-2026_apple.pdf",
+      "gold_page": 18,
+      "gold_chunk_type": "text"
+    },
+    {
+      "question": "According to Reliance's FY2026 annual report, by what date must resident members submit the required documents to claim no tax deductible at source on dividend payments?",
+      "ground_truth": "On or before June 5, 2026.",
+      "company": "Reliance",
+      "fiscal_year": 2026,
+      "source_file": "Reliance-2026_report.pdf",
+      "gold_page": 13,
+      "gold_chunk_type": "text"
+    },
+    {
+      "question": "According to Reliance's FY2026 annual report, what is the figure reported as 1,68,117?",
+      "ground_truth": "1,68,117",
+      "company": "Reliance",
+      "fiscal_year": 2026,
+      "source_file": "Reliance-2026_report.pdf",
+      "gold_page": 111,
+      "gold_chunk_type": "table"
+    },
+    {
+      "question": "According to Reliance's FY2026 report, what amount (in crore) is listed for the unit 5,00,00,000?",
+      "ground_truth": "50",
+      "company": "Reliance",
+      "fiscal_year": 2026,
+      "source_file": "Reliance-2026_report.pdf",
+      "gold_page": 107,
+      "gold_chunk_type": "table"
+    },
+    {
+      "question": "What were Apple’s total assets reported for fiscal year 2026?",
+      "ground_truth": "$404,548 million",
+      "company": "Apple",
+      "fiscal_year": 2026,
+      "source_file": "10K-Q4-2026_apple.pdf",
+      "gold_page": 37,
+      "gold_chunk_type": "table"
+    },
+    {
+      "question": "What is the amount of Other Financial Assets reported by Reliance for the period May 2026 to February 2029 in FY2026?",
+      "ground_truth": "1,02,611",
+      "company": "Reliance",
+      "fiscal_year": 2026,
+      "source_file": "Reliance-2026_report.pdf",
+      "gold_page": 167,
+      "gold_chunk_type": "table"
+    },
+    {
+      "question": "What was the total outstanding amount (in crore) for Reliance in FY2026?",
+      "ground_truth": "1,47,415",
+      "company": "Reliance",
+      "fiscal_year": 2026,
+      "source_file": "Reliance-2026_report.pdf",
+      "gold_page": 113,
+      "gold_chunk_type": "table"
+    },
+    {
+      "question": "What was the balance as at 31st March, 2026 for Reliance in FY2026?",
+      "ground_truth": "10,72,334 crore",
+      "company": "Reliance",
+      "fiscal_year": 2026,
+      "source_file": "Reliance-2026_report.pdf",
+      "gold_page": 141,
+      "gold_chunk_type": "table"
+    },
+    {
+      "question": "What is the total outstanding amount (in crore) across all periods from the due date of payment for Reliance in FY2026?",
+      "ground_truth": "1,58,842 crore",
+      "company": "Reliance",
+      "fiscal_year": 2026,
+      "source_file": "Reliance-2026_report.pdf",
+      "gold_page": 153,
+      "gold_chunk_type": "table"
+    },
+    {
+      "question": "According to Apple’s FY2026 annual report, what minimum percentage of the aggregate principal amount of outstanding debt securities must holders represent to trigger a trustee notice under the 2013 Indenture?",
+      "ground_truth": "At least 25%",
+      "company": "Apple",
+      "fiscal_year": 2026,
+      "source_file": "10K-Q4-2026_apple.pdf",
+      "gold_page": 76,
+      "gold_chunk_type": "table"
+    },
+    {
+      "question": "According to Reliance's FY2026 report, how many share options were recorded as of 31 March 2026 and what was their weighted average exercise price (in thousands)?",
+      "ground_truth": "9,07,052 share options; 10.00 K",
+      "company": "Reliance",
+      "fiscal_year": 2026,
+      "source_file": "Reliance-2026_report.pdf",
+      "gold_page": 156,
+      "gold_chunk_type": "table"
+    },
+    {
+      "question": "According to Reliance's FY2026 maturity profile as of 31 March 2026, what is the total amount listed under the 'Above 5 Years' maturity bucket in the first row?",
+      "ground_truth": "88,827",
+      "company": "Reliance",
+      "fiscal_year": 2026,
+      "source_file": "Reliance-2026_report.pdf",
+      "gold_page": 166,
+      "gold_chunk_type": "table"
+    }
+  ]
+}

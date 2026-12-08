@@ -1,0 +1,6 @@
+# Only for scripts/ (heavier; keep out of the API process)
+-r requirements.txt
+mlflow-skinny==2.19.0
+ragas==0.2.10
+langchain-groq>=0.2,<0.4
+langchain-google-genai>=2.0,<3

@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Dev/finrag/backend/mlruns/245052378478657375/e2510276edea49a396dffb3260237397/artifacts
+end_time: 1796698079617
+entry_point_name: ''
+experiment_id: '245052378478657375'
+lifecycle_stage: active
+run_id: e2510276edea49a396dffb3260237397
+run_name: finrag
+run_uuid: e2510276edea49a396dffb3260237397
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796698079462
+status: 3
+tags: []
+user_id: steve
