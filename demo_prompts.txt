@@ -1,0 +1,38 @@
+FinRAG Demo Prompts
+===================
+
+1. Single-company factual answer
+What was Infosys's consolidated revenue in FY2026? Give the figure and source.
+
+2. Specific NVIDIA question
+What was NVIDIA's revenue in FY2026, and what percentage did it grow year over year?
+
+3. Three-company comparison
+Compare the revenue of Infosys, TCS, and NVIDIA in FY2026. Present the amounts using their original currencies.
+
+4. Highest-revenue comparison
+Which of Infosys, TCS, Microsoft, Apple, Reliance, and NVIDIA reported the highest revenue in FY2026?
+
+5. Profitability comparison
+Compare Apple and NVIDIA by net income in FY2026.
+
+6. Cross-year trend
+Summarize NVIDIA's revenue for FY2024, FY2025, and FY2026, including the year-over-year growth rates.
+
+7. Table extraction
+Extract Microsoft's major operating segments and their revenue for FY2026.
+
+8. Geographic analysis
+What geographic segments or regions contributed most to Infosys's revenue in FY2026?
+
+9. AI risk comparison
+Compare the major AI-related risks discussed by NVIDIA and Microsoft.
+
+10. Common cross-company trend
+What common risks related to revenue growth or market competition are mentioned across the uploaded reports?
+
+11. Executive-style summary
+Compare Apple, NVIDIA, Microsoft, Infosys, TCS, and Reliance on revenue growth, profitability, and principal risks.
+
+12. Grounding and refusal test
+What was TCS's market capitalization on 31 December 2026?

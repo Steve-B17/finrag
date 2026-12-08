@@ -1,1 +1,30 @@
-/demo_prompts.txt
+# Secrets and local environment
+backend/.env
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local models, vector DB, and uploaded reports
+backend/models_cache/
+backend/qdrant_db/
+backend/data/uploads/*
+!backend/data/uploads/.gitkeep
+backend/data/qdrant_baseline/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
