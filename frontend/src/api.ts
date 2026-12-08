@@ -1,3 +1,6 @@
+const API_BASE = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "")
+const apiUrl = (path: string) => `${API_BASE}${path}`
+
 export type Citation = { company: string; page: number; quote: string; chunk_type: string }
 export type QueryResp = {
   answer: string
@@ -45,21 +48,21 @@ async function j<T>(r: Response): Promise<T> {
 }
 
 export const api = {
-  documents: () => fetch('/api/documents', { cache: 'no-store' }).then(j<{ documents: Doc[]; total_chunks: number }>),
+  documents: () => fetch(apiUrl('/api/documents'), { cache: 'no-store' }).then(j<{ documents: Doc[]; total_chunks: number }>),
   deleteDocument: (doc: Pick<Doc, 'company' | 'fiscal_year' | 'source_file'>) => {
     const query = new URLSearchParams({
       company: doc.company,
       fiscal_year: String(doc.fiscal_year),
       source_file: doc.source_file,
     })
-    return fetch(`/api/documents?${query}`, { method: 'DELETE' }).then(
+    return fetch(apiUrl(`/api/documents?${query}`), { method: 'DELETE' }).then(
       j<{ deleted: boolean; files_deleted: number; warning?: string | null }>,
     )
   },
   query: (body: { query: string; companies?: string[]; fiscal_years?: number[] }) =>
-    fetch('/api/query', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    fetch(apiUrl('/api/query'), { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body) }).then(j<QueryResp>),
-  ingest: (fd: FormData) => fetch('/api/ingest', { method: 'POST', body: fd }).then(j<{ job_id: string }>),
-  job: (id: string) => fetch(`/api/ingest/${id}`, { cache: 'no-store' }).then(j<{ status: string; error?: string; chunks?: number }>),
-  metrics: () => fetch('/api/metrics', { cache: 'no-store' }).then(j<Metrics>),
+  ingest: (fd: FormData) => fetch(apiUrl('/api/ingest'), { method: 'POST', body: fd }).then(j<{ job_id: string }>),
+  job: (id: string) => fetch(apiUrl(`/api/ingest/${id}`), { cache: 'no-store' }).then(j<{ status: string; error?: string; chunks?: number }>),
+  metrics: () => fetch(apiUrl('/api/metrics'), { cache: 'no-store' }).then(j<Metrics>),
 }
