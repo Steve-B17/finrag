@@ -2,6 +2,44 @@
 
 FinRAG is a financial-report question-answering app. Upload annual-report PDFs, ask questions about one or more companies, and inspect the answer's report citations, confidence, and number-verification status.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  PDF["Annual-report PDF"] --> Extract["PyMuPDF narrative + pdfplumber tables"]
+  Extract --> Split["Paragraph chunks with overlap; tables kept whole"]
+  Split --> Embed["Dense BGE + sparse BM25 embeddings"]
+  Embed --> DB[("Qdrant index")]
+
+  Question["User question"] --> Route["Company / fiscal-year routing"]
+  Route --> Search["Dense + sparse search (RRF)"]
+  DB --> Search
+  Search --> Rerank["ONNX cross-encoder reranking"]
+  Rerank --> Context["Top-5 evidence chunks"]
+  Context --> LLM["Groq or Gemini structured answer"]
+  LLM --> Check["Citation mapping + numeric checks"]
+  Check --> UI["Answer, confidence, evidence and latency"]
+```
+
+## Screenshots
+
+Six real screenshots from the local app show the report-grounded answer flow, report upload, and saved retrieval evaluation.
+
+### Answer grounded in a report table
+![Financial table answer with page citation and highlighted evidence](docs/images/table-query-citation.png)
+
+### Upload and index a report
+![Upload annual report dialog with company and fiscal-year fields](docs/images/upload-dialog.png)
+
+### Saved retrieval evaluation
+![Hit Rate@5 comparison for the baseline and FinRAG](docs/images/evaluation-hit-rate.png)
+
+![MRR@5 comparison for the baseline and FinRAG](docs/images/evaluation-mrr.png)
+
+![Mean total latency comparison for the baseline and FinRAG](docs/images/evaluation-latency.png)
+
+![Question-level evaluation example: expected page 107, baseline miss, and FinRAG rank 2](docs/images/evaluation-sample-row.png)
+
 ## Features
 
 - Upload and index PDF reports with company and fiscal-year metadata.
@@ -115,6 +153,56 @@ Questions work best when they name the company and fiscal year. The app only ans
 
 Interactive request and response schemas are available at `/docs` while the backend is running.
 
+## Sample input and output
+
+This is a real query against the locally indexed Reliance FY2026 report. The API retrieved a table chunk from page 107:
+
+**Request**
+
+```json
+{
+  "query": "According to Reliance FY2026 report, what amount in crore is listed for the unit 5,00,00,000?",
+  "companies": ["Reliance"],
+  "fiscal_years": [2026]
+}
+```
+
+**Response**
+
+```json
+{
+  "answer": "The amount listed for the unit 5,00,00,000 is 50 crore.",
+  "citations": [
+    {
+      "company": "Reliance",
+      "page": 107,
+      "quote": "5,00,00,000 | 50",
+      "chunk_type": "table"
+    }
+  ],
+  "confidence": "high",
+  "unverified_numbers": [],
+  "latency_ms": {
+    "retrieval": 707,
+    "rerank": 1270,
+    "llm": 970
+  },
+  "filters_applied": {
+    "companies": ["reliance"],
+    "fiscal_years": [2026]
+  }
+}
+```
+
+**Verbatim evidence excerpt from the retrieved chunk** (Reliance FY2026, page 107; amounts in crore):
+
+```text
+Context: (H in crore)
+| As at 31st March, 2026 |  |
+| Units | Amount |
+| 5,00,00,000 | 50 |
+```
+
 ## Evaluation
 
 The Evaluation view compares FinRAG with a dense-search baseline. Evaluation dependencies are separate from the API runtime:
@@ -138,6 +226,27 @@ python -m scripts.evaluate
 ```
 
 The results are saved to `backend/data/eval_results.json`. Restart the backend and refresh the Evaluation view to see them. Evaluation calls the configured LLM and may incur provider usage.
+
+### Saved retrieval benchmark
+
+One saved run compared fixed 1000-character/100-character-overlap dense-only chunks (tables not preserved) with FinRAG's table-aware chunking, dense + BM25 reciprocal-rank fusion, and cross-encoder reranking. It used 20 report-derived questions:
+
+| Metric | Baseline | FinRAG |
+|---|---:|---:|
+| Hit Rate@5 | 25% | 80% |
+| MRR@5 | 0.21 | 0.59 |
+| Mean total latency | 12.64 s | 10.03 s |
+
+These are results from one small generated test set, not a guarantee of answer accuracy. Context Recall and Faithfulness were not available in this run, so they are intentionally not reported as scores. Hit Rate@5 and MRR@5 measure whether the expected report page was retrieved, not whether every generated answer was correct.
+
+### Engineering tradeoffs and edge cases
+
+- Narrative text uses paragraph packing with a 1200-character target and up to 300 characters of overlap. Each detected table is kept whole to preserve row and column relationships.
+- Tables are extracted page by page; multi-page tables are not stitched together. Repeated headers or row context can be lost when a table continues on another page.
+- Retrieval reranks a limited candidate set and sends at most five chunks to generation. Very broad comparisons across many companies can lack evidence for some companies.
+- The number checker looks for numeric strings present in retrieved context. It is a consistency check, not a semantic or accounting verification.
+- Company and fiscal-year routing is metadata-based. Include report company names and fiscal years in questions for more reliable filtering.
+- Scanned PDFs requiring OCR are unsupported; extraction quality depends on the PDF's embedded text and table structure.
 
 ## Data and limitations
 
